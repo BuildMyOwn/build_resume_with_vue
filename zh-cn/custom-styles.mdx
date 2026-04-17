@@ -1,0 +1,59 @@
+---
+order: 4
+title: 自定义样式
+---
+
+# {frontmatter.title}
+
+在本章中，我们将学习如何自定义简历样式。
+
+## 主题配置
+
+创建主题配置文件 `src/theme.ts`：
+
+```ts
+export const theme = {
+  colors: {
+    primary: '#2563eb',
+    secondary: '#64748b',
+    text: '#1e293b',
+    background: '#ffffff',
+  },
+  fonts: {
+    heading: 'Inter, sans-serif',
+    body: 'Inter, sans-serif',
+  },
+};
+```
+
+## 应用样式
+
+在组件中使用主题：
+
+```vue
+<template>
+  <div class="resume">
+    <h1 :style="{ color: theme.colors.primary }">{{ name }}</h1>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { theme } from '../theme';
+</script>
+```
+
+## 打印样式
+
+添加打印特定的样式：
+
+```css
+@media print {
+  .resume {
+    page-break-inside: avoid;
+  }
+}
+```
+
+## 下一步
+
+恭喜！你已经完成了简历应用的开发。

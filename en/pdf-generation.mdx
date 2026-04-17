@@ -1,0 +1,72 @@
+---
+order: 3
+title: PDF Generation
+---
+
+# {frontmatter.title}
+
+In this chapter, we will learn how to generate PDF from the resume.
+
+## Setup Puppeteer
+
+Create a script for PDF generation:
+
+```ts
+// scripts/generate-pdf.ts
+import puppeteer from 'puppeteer';
+
+async function generatePDF() {
+  const browser = await puppeteer.launch();
+  const page = await browser.newPage();
+  
+  await page.goto('http://localhost:5173', {
+    waitUntil: 'networkidle0',
+  });
+  
+  await page.pdf({
+    path: 'resume.pdf',
+    format: 'A4',
+    printBackground: true,
+  });
+  
+  await browser.close();
+}
+
+generatePDF();
+```
+
+## Run the Script
+
+First, start the development server:
+
+```bash
+npm run dev
+```
+
+Then in another terminal, run the PDF generation:
+
+```bash
+npm run pdf
+```
+
+## Configuration Options
+
+You can customize the PDF output:
+
+```ts
+await page.pdf({
+  path: 'resume.pdf',
+  format: 'A4',
+  margin: {
+    top: '20mm',
+    right: '20mm',
+    bottom: '20mm',
+    left: '20mm',
+  },
+  printBackground: true,
+});
+```
+
+## Next Steps
+
+In the next chapter, we will learn about custom styles.

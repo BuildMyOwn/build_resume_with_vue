@@ -1,0 +1,54 @@
+---
+order: 3
+title: 生成 PDF
+---
+
+# {frontmatter.title}
+
+在本章中，我们将学习如何从简历生成 PDF。
+
+## 设置 Puppeteer
+
+创建 PDF 生成脚本：
+
+```ts
+// scripts/generate-pdf.ts
+import puppeteer from 'puppeteer';
+
+async function generatePDF() {
+  const browser = await puppeteer.launch();
+  const page = await browser.newPage();
+  
+  await page.goto('http://localhost:5173', {
+    waitUntil: 'networkidle0',
+  });
+  
+  await page.pdf({
+    path: 'resume.pdf',
+    format: 'A4',
+    printBackground: true,
+  });
+  
+  await browser.close();
+}
+
+generatePDF();
+```
+
+## 运行脚本
+
+首先启动开发服务器：
+
+```bash
+npm run dev
+```
+
+然后在另一个终端运行 PDF 生成：
+
+```bash
+npm run pdf
+```
+
+## 下一步
+
+在下一章中，我们将学习自定义样式。
